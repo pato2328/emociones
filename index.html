@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconocimiento de Expresiones</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest/dist/mobilenet.min.js"></script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Reconocimiento de Expresiones</h1>
+            <p class="hero-subtitle">Descubre las emociones a través de la inteligencia artificial</p>
+        </div>
+        
+        <!-- Canvas para animación p5.js -->
+        <div id="p5-canvas-container"></div>
+        
+        <!-- Botón animado motivacional -->
+        <button id="motivational-btn" class="motivational-button">
+            HOY ES UN GRAN DÍA... SE FELIZ SIEMPRE...
+        </button>
+    </section>
+
+    <!-- Sección de Funcionalidad -->
+    <section class="functionality">
+        <div class="container">
+            <h2>Analiza tus emociones2</h2>
+            <p>Sube una imagen o usa tu cámara para detectar si estás feliz o triste</p>
+            
+            <div class="controls">
+                <div class="file-upload-container">
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <button id="uploadBtn" class="control-btn upload-btn">
+                        📷 Subir Imagen
+                    </button>
+                </div>
+                
+                <button id="cameraBtn" class="control-btn camera-btn">
+                    📹 Usar Cámara
+                </button>
+            </div>
+
+            <!-- Área de visualización -->
+            <div class="preview-container">
+                <div id="imagePreview" class="image-preview">
+                    <p>Selecciona una imagen o usa la cámara</p>
+                </div>
+                
+                <!-- Efecto de análisis -->
+                <div id="analyzingEffect" class="analyzing-effect" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analizando emociones...</p>
+                </div>
+                
+                <!-- Resultado -->
+                <div id="result" class="result-container" style="display: none;">
+                    <h3>Resultado del análisis:</h3>
+                    <div id="emotionResult" class="emotion-result"></div>
+                    <div id="confidence" class="confidence"></div>
+                </div>
+            </div>
+
+            <!-- Video para cámara -->
+            <video id="video" autoplay muted style="display: none;"></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
